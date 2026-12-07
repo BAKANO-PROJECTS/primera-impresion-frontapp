@@ -176,6 +176,9 @@ export const site = {
     formText: 'Completa el formulario y nuestro equipo comercial se comunicará contigo para coordinar una reunión.',
     formNotice: 'Enviar el formulario no crea un usuario ni garantiza la aprobación: primero conversamos contigo.',
     frequencies: ['Semanal', 'Mensual', 'Ocasional', 'Otra'],
+    // Mismas preguntas que el filtro de clientes recurrentes de la campaña.
+    orderAmounts: ['Menos de $500', '$500 a $1.500', '$1.500 a $5.000', 'Más de $5.000'],
+    models: ['Con un asesor', 'Desde el Portal de Clientes', 'Ambos'],
     submit: 'Solicitar reunión',
     success: '¡Gracias! Recibimos tu solicitud. Un asesor te contactará para coordinar la reunión.',
     closingTitle: '¿Prefieres atención personalizada?',
@@ -403,6 +406,8 @@ export const copy = {
     phone: 'Teléfono / WhatsApp',
     products: 'Productos que compras habitualmente',
     frequency: 'Frecuencia de compra',
+    orderAmount: 'Promedio mensual en impresiones',
+    model: '¿Cómo prefieres comprar?',
     message: '¿En qué podemos ayudarte?',
     select: 'Seleccionar',
     placeholders: {

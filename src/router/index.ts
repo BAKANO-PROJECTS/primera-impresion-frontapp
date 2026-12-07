@@ -1,19 +1,20 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { site } from '@/config/site'
+import { applySeo } from '@/composables/useSeo'
 
 const publicRoutes: Array<RouteRecordRaw> = [
   {
     path: '/',
     name: 'Home',
     component: () => import('@/views/HomeView.vue'),
-    meta: { title: site.name },
+    meta: { title: site.name, description: site.home.lead },
   },
   {
     path: '/soluciones',
     name: 'Solutions',
     component: () => import('@/views/SolutionsView.vue'),
-    meta: { title: 'Soluciones' },
+    meta: { title: 'Soluciones', description: site.solutions.lead },
   },
   {
     path: '/soluciones/:slug',
@@ -25,19 +26,19 @@ const publicRoutes: Array<RouteRecordRaw> = [
     path: '/autogestion',
     name: 'Autogestion',
     component: () => import('@/views/AutogestionView.vue'),
-    meta: { title: 'Autogestión en línea' },
+    meta: { title: 'Autogestión en línea', description: site.autogestion.lead },
   },
   {
     path: '/nosotros',
     name: 'About',
     component: () => import('@/views/AboutView.vue'),
-    meta: { title: 'Nosotros' },
+    meta: { title: 'Nosotros', description: site.about.lead },
   },
   {
     path: '/blog',
     name: 'Blog',
     component: () => import('@/views/BlogView.vue'),
-    meta: { title: 'Blog' },
+    meta: { title: 'Blog', description: site.blog.lead },
   },
   {
     path: '/blog/:slug',
@@ -49,7 +50,7 @@ const publicRoutes: Array<RouteRecordRaw> = [
     path: '/contacto',
     name: 'Contact',
     component: () => import('@/views/ContactView.vue'),
-    meta: { title: 'Contacto' },
+    meta: { title: 'Contacto', description: site.contact.lead },
   },
 ]
 
@@ -174,7 +175,11 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
   const title = to.meta.title as string | undefined
-  document.title = title && title !== site.name ? `${title} | ${site.name}` : site.title
+  applySeo({
+    title: title && title !== site.name ? title : undefined,
+    description: to.meta.description as string | undefined,
+    path: to.path,
+  })
 })
 
 export default router

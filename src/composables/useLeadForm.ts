@@ -6,11 +6,11 @@ import { site, copy } from '@/config/site'
 import type { ApiError, LeadType } from '@/types'
 import { DEFAULT_COUNTRY, isValidPhone, toInternational } from '@/utils/phone'
 
-type Field = 'name' | 'company' | 'email' | 'phone' | 'role' | 'products' | 'frequency' | 'message' | 'consent'
+type Field = 'name' | 'company' | 'email' | 'phone' | 'role' | 'products' | 'frequency' | 'orderAmount' | 'model' | 'message' | 'consent'
 
 const REQUIRED: Record<LeadType, Field[]> = {
   contact: ['name', 'company', 'email', 'phone', 'message', 'consent'],
-  access: ['name', 'company', 'role', 'email', 'phone', 'products', 'frequency', 'consent'],
+  access: ['name', 'company', 'role', 'email', 'phone', 'products', 'frequency', 'orderAmount', 'model', 'consent'],
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -36,6 +36,8 @@ export function useLeadForm(type: LeadType, successMessage: string) {
     role: '',
     products: '',
     frequency: '',
+    orderAmount: '',
+    model: '',
     message: '',
     consent: false,
     website: '',
@@ -87,7 +89,7 @@ export function useLeadForm(type: LeadType, successMessage: string) {
         // Siempre internacional (+593…): así llega listo para la API de WhatsApp.
         phone: toInternational(form.phoneCountry, form.phone),
         ...(type === 'access'
-          ? { role: form.role.trim(), products: form.products.trim(), frequency: form.frequency }
+          ? { role: form.role.trim(), products: form.products.trim(), frequency: form.frequency, orderAmount: form.orderAmount, model: form.model }
           : { message: form.message.trim() }),
         source: route.fullPath,
         consent: form.consent,
@@ -104,7 +106,7 @@ export function useLeadForm(type: LeadType, successMessage: string) {
   }
 
   function reset() {
-    Object.assign(form, { name: '', company: '', email: '', phone: '', phoneCountry: DEFAULT_COUNTRY, role: '', products: '', frequency: '', message: '', consent: false, website: '' })
+    Object.assign(form, { name: '', company: '', email: '', phone: '', phoneCountry: DEFAULT_COUNTRY, role: '', products: '', frequency: '', orderAmount: '', model: '', message: '', consent: false, website: '' })
     mountedAt = Date.now()
     sent.value = false
   }

@@ -55,6 +55,18 @@ function onPhone(event: Event) {
         <option v-for="option in site.autogestion.frequencies" :key="option" :value="option">{{ option }}</option>
       </select>
     </FormField>
+    <FormField id="access-volume" :label="f.orderAmount" required :error="errors.orderAmount" v-slot="{ describedby, invalid }">
+      <select id="access-volume" v-model="form.orderAmount" :aria-describedby="describedby" :aria-invalid="invalid" required>
+        <option value="" disabled>{{ f.select }}</option>
+        <option v-for="option in site.autogestion.orderAmounts" :key="option" :value="option">{{ option }}</option>
+      </select>
+    </FormField>
+    <FormField id="access-model" :label="f.model" required :error="errors.model" v-slot="{ describedby, invalid }">
+      <select id="access-model" v-model="form.model" :aria-describedby="describedby" :aria-invalid="invalid" required>
+        <option value="" disabled>{{ f.select }}</option>
+        <option v-for="option in site.autogestion.models" :key="option" :value="option">{{ option }}</option>
+      </select>
+    </FormField>
     <FormField id="access-products" class="field--wide" :label="f.products" required :error="errors.products" v-slot="{ describedby, invalid }">
       <textarea id="access-products" v-model="form.products" rows="4" :placeholder="f.placeholders.products" :aria-describedby="describedby" :aria-invalid="invalid" required></textarea>
     </FormField>

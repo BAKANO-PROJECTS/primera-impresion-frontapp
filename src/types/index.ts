@@ -97,6 +97,8 @@ export interface LeadPayload {
   role?: string
   products?: string
   frequency?: string
+  orderAmount?: string
+  model?: string
   message?: string
   source?: string // ruta desde la que se envió, ej: '/soluciones/etiquetas-de-papel'
   consent: boolean

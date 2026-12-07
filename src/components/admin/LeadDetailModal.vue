@@ -38,6 +38,8 @@ const details = computed(() => {
     { label: 'Cargo', value: l.role },
     { label: 'Productos que necesita', value: l.products },
     { label: 'Frecuencia de compra', value: l.frequency },
+    { label: 'Promedio mensual en impresiones', value: l.orderAmount },
+    { label: 'Prefiere comprar', value: l.model },
     { label: 'Mensaje', value: l.message },
     { label: 'Enviado desde', value: l.source },
   ].filter((d) => d.value)

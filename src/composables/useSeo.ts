@@ -1,4 +1,4 @@
-import { onUnmounted, watchEffect } from 'vue'
+import { watchEffect } from 'vue'
 import { site } from '@/config/site'
 
 interface SeoInput {
@@ -10,8 +10,8 @@ interface SeoInput {
 
 /**
  * Metadatos por página en tiempo de ejecución (SPA sin SSR): título,
- * description, Open Graph y canonical. Al salir de la página se devuelven
- * los valores por defecto del sitio para no arrastrar los de un artículo.
+ * description, Open Graph y canonical. El afterEach del router los pone en
+ * cada navegación con los de la ruta; las páginas de detalle los pisan después.
  */
 
 const DEFAULT_IMAGE = `${site.url}/og.png`
@@ -36,7 +36,7 @@ function setCanonical(href: string) {
   link.href = href
 }
 
-function apply(input: SeoInput, keepTitle = false) {
+export function applySeo(input: SeoInput, keepTitle = false) {
   const fullTitle = input.title ? `${input.title} | ${site.name}` : site.title
   const description = input.description || site.description
   const url = `${site.url}${input.path ?? window.location.pathname}`
@@ -53,10 +53,6 @@ function apply(input: SeoInput, keepTitle = false) {
 export function useSeo(source: () => SeoInput | null) {
   watchEffect(() => {
     const input = source()
-    if (input) apply(input)
+    if (input) applySeo(input)
   })
-
-  // Al desmontar, el afterEach del router ya puso el título de la página
-  // nueva: solo se devuelven description, imagen y canonical por defecto.
-  onUnmounted(() => apply({ path: window.location.pathname }, true))
 }
