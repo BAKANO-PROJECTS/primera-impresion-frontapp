@@ -179,6 +179,7 @@ router.afterEach((to) => {
     title: title && title !== site.name ? title : undefined,
     description: to.meta.description as string | undefined,
     path: to.path,
+    noindex: to.name === 'NotFound',
   })
 })
 

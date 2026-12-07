@@ -6,6 +6,7 @@ interface SeoInput {
   description?: string
   image?: string | null
   path?: string
+  noindex?: boolean
 }
 
 /**
@@ -48,6 +49,8 @@ export function applySeo(input: SeoInput, keepTitle = false) {
   setMeta('property', 'og:image', input.image || DEFAULT_IMAGE)
   setMeta('property', 'og:url', url)
   setCanonical(url)
+  // Las rutas inexistentes responden 200 (SPA): así Google no las indexa.
+  setMeta('name', 'robots', input.noindex ? 'noindex' : 'index, follow')
 }
 
 export function useSeo(source: () => SeoInput | null) {

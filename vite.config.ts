@@ -1,9 +1,10 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { seoPages } from './seo-pages'
 
-export default defineConfig({
-  plugins: [vue()],
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), seoPages(loadEnv(mode, process.cwd()).VITE_API_BASE_URL)],
   server: {
     port: 5173,
     // Hosts desde los que se sirve el dev server a través de túneles (cloudflared).
@@ -28,4 +29,4 @@ export default defineConfig({
   build: {
     target: 'esnext',
   },
-})
+}))

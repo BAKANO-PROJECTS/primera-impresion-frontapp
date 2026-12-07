@@ -3,15 +3,155 @@
   "framework": "vite",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "primera-impresion-frontapp.vercel.app"
+        }
+      ],
+      "destination": "https://www.primeraimpresion.com.ec/:path",
+      "permanent": true
+    },
+    {
+      "source": "/product/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/products/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/product-tag/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/cantidad-pack/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/medida/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/copias/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/tipo-de-corte/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/lados-caras-de-impresion/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/diseno-publicitario/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/material-de-impresion/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/category/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/configurator/:rest*",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/about-us-2",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/blogdenegocios",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.php",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/).*)",
+      "destination": "/index"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/index.html",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }
