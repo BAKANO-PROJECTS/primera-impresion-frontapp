@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { site, copy } from '@/config/site'
 import { useLeadForm } from '@/composables/useLeadForm'
 import LeadFormShell from './LeadFormShell.vue'
@@ -8,6 +9,12 @@ import { COUNTRIES, sanitizePhoneInput } from '@/utils/phone'
 
 const { form, errors, loading, sent, submit, reset } = useLeadForm('access', site.autogestion.success)
 const f = copy.forms
+
+// Selección múltiple guardada como texto ("; " porque las opciones llevan comas): la API ya recibe products como string.
+const products = computed({
+  get: () => (form.products ? form.products.split('; ') : []),
+  set: (list: string[]) => (form.products = list.join('; ')),
+})
 
 // Solo caracteres de teléfono; se corrige también el campo si se colaron otros.
 function onPhone(event: Event) {
@@ -34,9 +41,6 @@ function onPhone(event: Event) {
     </FormField>
     <FormField id="access-company" :label="f.company" required :error="errors.company" v-slot="{ describedby, invalid }">
       <input id="access-company" v-model="form.company" autocomplete="organization" :placeholder="f.placeholders.company" :aria-describedby="describedby" :aria-invalid="invalid" required />
-    </FormField>
-    <FormField id="access-role" :label="f.role" required :error="errors.role" v-slot="{ describedby, invalid }">
-      <input id="access-role" v-model="form.role" autocomplete="organization-title" :placeholder="f.placeholders.role" :aria-describedby="describedby" :aria-invalid="invalid" required />
     </FormField>
     <FormField id="access-email" :label="f.email" required :error="errors.email" v-slot="{ describedby, invalid }">
       <input id="access-email" v-model="form.email" type="email" autocomplete="email" inputmode="email" :placeholder="f.placeholders.email" :aria-describedby="describedby" :aria-invalid="invalid" required />
@@ -68,7 +72,12 @@ function onPhone(event: Event) {
       </select>
     </FormField>
     <FormField id="access-products" class="field--wide" :label="f.products" required :error="errors.products" v-slot="{ describedby, invalid }">
-      <textarea id="access-products" v-model="form.products" rows="4" :placeholder="f.placeholders.products" :aria-describedby="describedby" :aria-invalid="invalid" required></textarea>
+      <div id="access-products" class="checks" role="group" :aria-label="f.products" :aria-describedby="describedby" :aria-invalid="invalid">
+        <label v-for="option in site.autogestion.productOptions" :key="option" class="checks__item">
+          <input v-model="products" type="checkbox" :value="option" />
+          {{ option }}
+        </label>
+      </div>
     </FormField>
   </LeadFormShell>
 </template>
@@ -95,8 +104,24 @@ function onPhone(event: Event) {
   flex-basis: 100% !important;
 }
 
-textarea {
-  resize: vertical;
-  min-height: 7rem;
+.checks {
+  @include flex(column, stretch, flex-start, 0.6rem);
+  padding: 0.8rem 0;
+
+  &__item {
+    @include flex(row, center, flex-start, 0.7rem);
+    margin: 0;
+    font-size: $text-sm;
+    color: var(--field-ink, #{$ink});
+    cursor: pointer;
+  }
+
+  input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: $accent-deep;
+  }
 }
 </style>

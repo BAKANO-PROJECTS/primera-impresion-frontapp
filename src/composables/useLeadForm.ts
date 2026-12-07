@@ -10,7 +10,7 @@ type Field = 'name' | 'company' | 'email' | 'phone' | 'role' | 'products' | 'fre
 
 const REQUIRED: Record<LeadType, Field[]> = {
   contact: ['name', 'company', 'email', 'phone', 'message', 'consent'],
-  access: ['name', 'company', 'role', 'email', 'phone', 'products', 'frequency', 'orderAmount', 'model', 'consent'],
+  access: ['name', 'company', 'email', 'phone', 'products', 'frequency', 'orderAmount', 'model', 'consent'],
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -89,7 +89,7 @@ export function useLeadForm(type: LeadType, successMessage: string) {
         // Siempre internacional (+593…): así llega listo para la API de WhatsApp.
         phone: toInternational(form.phoneCountry, form.phone),
         ...(type === 'access'
-          ? { role: form.role.trim(), products: form.products.trim(), frequency: form.frequency, orderAmount: form.orderAmount, model: form.model }
+          ? { products: form.products.trim(), frequency: form.frequency, orderAmount: form.orderAmount, model: form.model }
           : { message: form.message.trim() }),
         source: route.fullPath,
         consent: form.consent,
