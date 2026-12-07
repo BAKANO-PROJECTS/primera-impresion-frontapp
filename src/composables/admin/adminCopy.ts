@@ -31,6 +31,15 @@ export const ADMIN_NAV = [
   { label: 'Blog', to: '/admin/blog', icon: 'fa-solid fa-newspaper' },
 ] as const
 
+export const METRICS_COPY = {
+  description:
+    'Visitas al sitio público registradas por la propia web, sin cookies. Fechas en hora de Ecuador.',
+  since: 'Se registran desde el 7 de diciembre de 2026. Lo anterior está en',
+  vercelLabel: 'Vercel Analytics',
+  vercelUrl: 'https://vercel.com/proyectos-de-diego/primera-impresion-frontapp/analytics',
+  empty: 'Todavía no hay visitas en este rango.',
+}
+
 export const METRICS_PRESETS = [
   { label: 'Hoy', days: 1 },
   { label: '7 días', days: 7 },
@@ -38,14 +47,18 @@ export const METRICS_PRESETS = [
   { label: '90 días', days: 90 },
 ] as const
 
-// Vercel manda el tipo de dispositivo en inglés.
+// El sitio guarda el tipo de dispositivo en inglés.
 export const METRICS_DEVICE: Record<string, string> = {
   desktop: 'Computadora',
   mobile: 'Celular',
   tablet: 'Tablet',
 }
 
-export const METRICS_FILTER_LABEL = { path: 'Página', country: 'País', device: 'Dispositivo' } as const
+export const METRICS_FILTER_LABEL = {
+  path: 'Página',
+  country: 'País',
+  device: 'Dispositivo',
+} as const
 
 // Límites que Google suele mostrar completos en el resultado de búsqueda.
 export const SEO_TITLE_MAX = 60

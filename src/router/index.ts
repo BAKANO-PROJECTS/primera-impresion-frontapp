@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { site } from '@/config/site'
 import { applySeo } from '@/composables/useSeo'
+import { trackVisit } from '@/composables/trackVisit'
 
 const publicRoutes: Array<RouteRecordRaw> = [
   {
@@ -180,6 +181,7 @@ router.afterEach((to) => {
     description: to.meta.description as string | undefined,
     path: to.path,
   })
+  trackVisit(to.path)
 })
 
 export default router

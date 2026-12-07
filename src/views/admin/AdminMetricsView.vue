@@ -5,15 +5,20 @@ import StatCard from '@/components/admin/StatCard.vue'
 import MetricsChart from '@/components/admin/MetricsChart.vue'
 import MetricsBreakdown from '@/components/admin/MetricsBreakdown.vue'
 import { useAdminMetrics, ecuadorDay } from '@/composables/admin/useAdminMetrics'
-import { METRICS_DEVICE, METRICS_FILTER_LABEL, METRICS_PRESETS } from '@/composables/admin/adminCopy'
+import {
+  METRICS_COPY,
+  METRICS_DEVICE,
+  METRICS_FILTER_LABEL,
+  METRICS_PRESETS,
+} from '@/composables/admin/adminCopy'
 
-const { preset, filters, data, series, active, loading, error, notConnected, setPreset, setFilter } =
+const { preset, filters, data, series, active, loading, error, setPreset, setFilter } =
   useAdminMetrics()
 
 const today = ecuadorDay(0)
 const device = (value: string) => METRICS_DEVICE[value] ?? value
 const referer = (value: string) => value || 'Directo o sin origen'
-// Vercel manda el país como código ISO (EC, US…).
+// El país llega como código ISO (EC, US…).
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const country = (code: string) => (code ? (countryNames.of(code) ?? code) : '')
 
@@ -28,16 +33,26 @@ const cards = computed(() => {
       value: t?.visitors ? (t.pageviews / t.visitors).toFixed(1) : '–',
       icon: 'fa-solid fa-layer-group',
     },
+    { label: 'Solicitudes del formulario', value: n(t?.leads), icon: 'fa-solid fa-inbox' },
+    {
+      label: 'Conversión',
+      value: t?.visitors ? `${((t.leads / t.visitors) * 100).toFixed(1)} %` : '–',
+      icon: 'fa-solid fa-chart-line',
+    },
   ]
 })
 </script>
 
 <template>
   <div class="metrics">
-    <AdminPageHead
-      title="Métricas"
-      description="Visitas al sitio público según Vercel Web Analytics, sin cookies. Fechas en hora de Ecuador."
-    />
+    <AdminPageHead title="Métricas" :description="METRICS_COPY.description" />
+    <p class="metrics__since">
+      {{ METRICS_COPY.since }}
+      <a :href="METRICS_COPY.vercelUrl" target="_blank" rel="noopener">{{
+        METRICS_COPY.vercelLabel
+      }}</a
+      >.
+    </p>
 
     <div class="metrics__filters">
       <div class="metrics__presets" role="group" aria-label="Rango de fechas">
@@ -56,11 +71,24 @@ const cards = computed(() => {
       <div class="metrics__dates">
         <div>
           <label for="m-from">Desde</label>
-          <input id="m-from" v-model="filters.from" type="date" :max="filters.to" @input="preset = null" />
+          <input
+            id="m-from"
+            v-model="filters.from"
+            type="date"
+            :max="filters.to"
+            @input="preset = null"
+          />
         </div>
         <div>
           <label for="m-to">Hasta</label>
-          <input id="m-to" v-model="filters.to" type="date" :min="filters.from" :max="today" @input="preset = null" />
+          <input
+            id="m-to"
+            v-model="filters.to"
+            type="date"
+            :min="filters.from"
+            :max="today"
+            @input="preset = null"
+          />
         </div>
       </div>
     </div>
@@ -76,16 +104,14 @@ const cards = computed(() => {
         @click="setFilter(f.key, f.value)"
       >
         {{ METRICS_FILTER_LABEL[f.key] }}:
-        {{ f.key === 'device' ? device(f.value) : f.key === 'country' ? country(f.value) : f.value }}
+        {{
+          f.key === 'device' ? device(f.value) : f.key === 'country' ? country(f.value) : f.value
+        }}
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
     </div>
 
-    <p v-if="notConnected" class="metrics__notice">
-      <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
-      Las métricas todavía no están conectadas a Vercel. Apenas se conecten, aquí verás las visitas del sitio.
-    </p>
-    <p v-else-if="error" class="metrics__notice metrics__notice--error">
+    <p v-if="error" class="metrics__notice metrics__notice--error">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ error }}
     </p>
 
@@ -94,9 +120,13 @@ const cards = computed(() => {
         <StatCard v-for="card in cards" :key="card.label" v-bind="card" />
       </section>
 
+      <p v-if="!data.totals.pageviews" class="metrics__notice">{{ METRICS_COPY.empty }}</p>
+
       <MetricsChart :series="series" :hourly="data.hourly" />
 
-      <p class="metrics__hint">Toca una página, un país o un dispositivo para filtrar todo el panel.</p>
+      <p class="metrics__hint">
+        Toca una página, un país o un dispositivo para filtrar todo el panel.
+      </p>
       <div class="metrics__grid">
         <MetricsBreakdown
           title="Páginas más vistas"
@@ -217,6 +247,17 @@ const cards = computed(() => {
 
   &__stats {
     @include flex-cards(180px, 0.75rem);
+  }
+
+  &__since {
+    margin: -0.5rem 0 1rem;
+    font-size: $text-sm;
+    color: $ink-muted;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
   }
 
   &__hint {
