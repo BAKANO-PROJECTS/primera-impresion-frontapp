@@ -132,7 +132,7 @@ export interface Metrics {
   to: string
   hourly: boolean
   filters: MetricsFilters
-  totals: { pageviews: number; visitors: number; leads: number }
+  totals: { pageviews: number; visitors: number }
   series: MetricsRow[]
   paths: MetricsRow[]
   countries: MetricsRow[]
