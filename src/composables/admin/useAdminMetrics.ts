@@ -39,6 +39,10 @@ export function fillSeries(data: Metrics): MetricsRow[] {
   return out
 }
 
+// Resultados ya vistos en esta sesión: volver a un rango o filtro es instantáneo.
+const seen = new Map<string, { at: number; value: Metrics }>()
+const SEEN_MS = 5 * 60_000
+
 export function useAdminMetrics() {
   const preset = ref<number | null>(7)
   const filters = reactive({ from: ecuadorDay(6), to: ecuadorDay(0), path: '', country: '', device: '' })
@@ -68,10 +72,18 @@ export function useAdminMetrics() {
   async function load() {
     // Si el usuario cambia de filtro rápido, solo vale la última respuesta.
     const id = ++request
+    const key = JSON.stringify(filters)
+    const cached = seen.get(key)
+    if (cached && Date.now() - cached.at < SEEN_MS) {
+      data.value = cached.value
+      loading.value = false
+      return
+    }
     loading.value = true
     error.value = ''
     try {
       const result = await adminService.metrics({ ...filters })
+      seen.set(key, { at: Date.now(), value: result })
       if (id !== request) return
       data.value = result
       notConnected.value = false
